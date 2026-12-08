@@ -168,7 +168,7 @@ button.button { cursor: pointer; } .text-link { display: inline-block; color: #3
       </article></div>
             </section>
             <section class="centralbox" id="cart-section"><div class="checkout-area"><h2>Your Shopping Bag</h2><p class="checkout-note">Adjust quantities, remove products or empty your bag. Prices are indicative.</p><div id="cartItems"></div><h3 class="cart-total">Estimated total: ₹<span id="cartTotal">0</span></h3><button class="button outline-button" id="clearCart">Clear Bag</button></div>
-            <div class="checkout-area"><h2>Complete Your Order</h2><p class="checkout-note">Online ordering is currently unavailable.</p><button class="button" id="checkoutButton">Review Order</button><p class="checkout-message" id="checkoutMessage">Order submission is currently unavailable.</p></div></section>
+            <div class="checkout-area"><h2>Complete Your Order</h2><p class="checkout-note">Submit an order request using our order form. Availability and final pricing will be confirmed.</p><button class="button" id="checkoutButton">Place Order</button><p class="checkout-message" id="checkoutMessage">Add products to your bag, then select Place Order.</p></div></section>
         </div>
 
         <!-- SILVER JEWELLERY -->
@@ -314,7 +314,7 @@ function renderCart() {
     }
     document.getElementById('cartTotal').textContent = total;
     document.getElementById('cartCount').textContent = count;
-    document.getElementById('checkoutMessage').textContent = 'Order submission is currently unavailable.';
+    document.getElementById('checkoutMessage').textContent = 'Add products to your bag, then select Place Order.';
 }
 for (const button of document.getElementsByClassName('add-button')) {
     button.addEventListener('click', function () {
@@ -337,7 +337,8 @@ document.getElementById('checkoutButton').addEventListener('click', function () 
     if (cart.length === 0) { message.textContent = 'Add at least one product to your bag first.'; return; }
     let details = '';
     for (const item of cart) { details += item.name + ' × ' + item.quantity + '; '; }
-    message.textContent = 'Order summary: ' + details + 'Total ₹' + document.getElementById('cartTotal').textContent + '. No order was sent. Online ordering is currently unavailable.';
+    message.textContent = 'Order summary: ' + details + 'Total ₹' + document.getElementById('cartTotal').textContent + '. Copy these details into the order form. Your order is not submitted until you complete the form.';
+    window.open('https://docs.google.com/forms/d/e/1FAIpQLSeA7PSDWxOTcAWWficuX-TSQsKFtzhB08Myqy2QVXIly9xr2Q/viewform', '_blank', 'noopener,noreferrer');
 });
 renderCart();
 
